@@ -1,4 +1,4 @@
-# 🛒 InteliPro — Retail Chain Management System
+# InteliPro — Retail Chain Management System
 
 Full-stack web application for a retail chain with **10 branches**. It combines an **online store** for customers, a **point of sale** for sellers, **analytics dashboards** for managers and a **corporate panel** to compare branches and manage staff — all on top of **MongoDB Atlas** with role-based access control.
 
@@ -8,18 +8,18 @@ Full-stack web application for a retail chain with **10 branches**. It combines 
 ![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)
 ![JWT](https://img.shields.io/badge/Auth-JWT%20%2B%20bcrypt-000000?logo=jsonwebtokens&logoColor=white)
 
-> 🇲🇽 Versión en español: [README.es.md](README.es.md)
+> Versión en español: [README.es.md](README.es.md)
 
 ---
 
-## ✨ Features by role
+## Features by role
 
 | Role | What they can do |
 |---|---|
-| 🧑 **Customer** | Pick a branch, browse a categorized catalog with images and live search, add to cart, pay with a simulated card checkout and download a printable receipt |
-| 💼 **Seller** | Register in-store sales at the point of sale and earn commission based on their zone |
-| 📊 **Store manager** | Sales analytics, inventory and sales of their own branch; save statistics snapshots; manage the sellers of their branch |
-| 🏢 **Corporate admin** | Compare the performance of all 10 branches, audit sales, and create, deactivate or reset passwords for staff in any branch |
+| **Customer** | Pick a branch, browse a categorized catalog with images and live search, add to cart, pay with a simulated card checkout and download a printable receipt |
+| **Seller** | Register in-store sales at the point of sale and earn commission based on their zone |
+| **Store manager** | Sales analytics, inventory and sales of their own branch; save statistics snapshots; manage the sellers of their branch |
+| **Corporate admin** | Compare the performance of all 10 branches, audit sales, and create, deactivate or reset passwords for staff in any branch |
 
 ### Highlights
 - **Role-based access control (RBAC):** JWT sessions, bcrypt-hashed passwords and a dedicated interface per role
@@ -34,7 +34,7 @@ Full-stack web application for a retail chain with **10 branches**. It combines 
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
 | Login | Online store | Checkout |
 |:---:|:---:|:---:|
@@ -50,7 +50,7 @@ Full-stack web application for a retail chain with **10 branches**. It combines 
 
 ---
 
-## 🛠️ Tech stack
+## Tech stack
 
 | Layer | Technology |
 |---|---|
@@ -60,7 +60,7 @@ Full-stack web application for a retail chain with **10 branches**. It combines 
 | Security | JWT, bcryptjs, role-based route protection |
 | Testing | `node:test` integration tests against a real Express instance |
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 GestorTienda/
@@ -86,7 +86,7 @@ The **repository pattern** lets the same API run on MongoDB Atlas or on the loca
 
 ---
 
-## 🚀 Getting started
+## Getting started
 
 **Requirements:** Node.js 18+
 
@@ -122,7 +122,7 @@ Open `http://localhost:4000`.
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Fernando Vega Negrete** — full-stack developer (frontend, API, data model and MongoDB integration).
 Built for the Cloud Databases course at Universidad Tecnológica del Norte de Guanajuato (UTNG).
