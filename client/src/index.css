@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Tokens: mundo «Ticket de caja» ───────────────────────── */
+@theme {
+  --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --color-ground: #ECECE7;   /* fondo gris papel */
+  --color-paper: #FBFBF8;    /* superficies */
+  --color-paper-2: #F4F4EF;  /* superficie hundida */
+  --color-ink: #1C1C1C;      /* tinta carbón */
+  --color-ink-2: #3A3A37;    /* texto secundario fuerte */
+  --color-thermal: #63635E;  /* gris térmico (texto terciario, 5.6:1 sobre papel) */
+  --color-rule: #CFCFC8;     /* líneas */
+  --color-rule-soft: #E2E2DC;
+  --color-seal: #2347A8;     /* sello azul: solo lo accionable */
+  --color-seal-dark: #1A3786;
+  --color-seal-tint: #E6EBF6;
+  --color-alert: #B8321C;    /* agotado / error */
+  --color-alert-tint: #F8E7E3;
+  --color-warn: #8F4A0A;     /* por agotarse */
+  --color-warn-tint: #F7EDDF;
+  --color-ok: #2B6440;       /* correcto */
+  --color-ok-tint: #E4EFE7;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { background: var(--color-ground); }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-ground);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection { background: var(--color-seal); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-seal); outline-offset: 2px; }
+  input, select, textarea { caret-color: var(--color-seal); }
+  a { text-underline-offset: 3px; }
+  * { scrollbar-width: thin; scrollbar-color: var(--color-rule) transparent; }
+  .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+}
+
+/* ───────────────────────── Componentes ───────────────────────── */
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    height: 2.5rem; padding: 0 1rem; border-radius: 3px;
+    font-size: 0.875rem; font-weight: 600; white-space: nowrap;
+    transition: background-color 160ms, border-color 160ms, color 160ms, transform 120ms var(--ease-out-expo);
+  }
+  .btn:active:not(:disabled) { transform: scale(0.98); }
+  .btn:disabled { cursor: not-allowed; opacity: 0.45; }
+  .btn-sm { height: 2rem; padding: 0 0.75rem; font-size: 0.8125rem; }
+  .btn-seal { background: var(--color-seal); color: #fff; }
+  .btn-seal:hover:not(:disabled) { background: var(--color-seal-dark); }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); }
+  .btn-ink:hover:not(:disabled) { background: var(--color-ink-2); }
+  .btn-line { background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule); }
+  .btn-line:hover:not(:disabled) { border-color: var(--color-ink); }
+  .btn-ghost { color: var(--color-ink-2); }
+  .btn-ghost:hover:not(:disabled) { background: var(--color-paper-2); color: var(--color-ink); }
+  .btn-icon { width: 2rem; height: 2rem; padding: 0; }
+
+  .label { display: block; margin-bottom: 0.375rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-ink-2); }
+  .field {
+    width: 100%; height: 2.5rem; padding: 0 0.75rem; border-radius: 3px;
+    background: var(--color-paper); border: 1px solid var(--color-rule);
+    font-size: 0.875rem; color: var(--color-ink);
+    transition: border-color 160ms;
+  }
+  .field::placeholder { color: #8C8C86; }
+  .field:hover { border-color: #A9A9A2; }
+  .field:focus { outline: none; border-color: var(--color-seal); box-shadow: 0 0 0 1px var(--color-seal); }
+
+  .panel { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 4px; }
+  .panel-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+    padding: 0.875rem 1.25rem; border-bottom: 1px solid var(--color-rule-soft);
+  }
+  .panel-title { font-size: 0.9375rem; font-weight: 700; color: var(--color-ink); }
+  .panel-note { font-size: 0.8125rem; color: var(--color-thermal); }
+
+  .notice { padding: 0.625rem 0.875rem; border-radius: 3px; font-size: 0.8125rem; font-weight: 600; border: 1px solid; }
+  .notice-error { background: var(--color-alert-tint); color: var(--color-alert); border-color: #E9C3BA; }
+  .notice-ok { background: var(--color-ok-tint); color: var(--color-ok); border-color: #C3DBCB; }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.375rem; height: 1.5rem; padding: 0 0.5rem;
+    border-radius: 2px; font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  }
+  .chip-ok { background: var(--color-ok-tint); color: var(--color-ok); }
+  .chip-warn { background: var(--color-warn-tint); color: var(--color-warn); }
+  .chip-alert { background: var(--color-alert-tint); color: var(--color-alert); }
+  .chip-neutral { background: var(--color-paper-2); color: var(--color-ink-2); }
+
+  /* Tablas */
+  .tbl { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .tbl th {
+    position: sticky; top: 0; z-index: 1; background: var(--color-paper);
+    padding: 0.625rem 1rem; text-align: left; white-space: nowrap;
+    font-size: 0.75rem; font-weight: 600; color: var(--color-thermal);
+    border-bottom: 1px solid var(--color-ink);
+  }
+  .tbl td { padding: 0.6875rem 1rem; border-bottom: 1px solid var(--color-rule-soft); vertical-align: middle; }
+  .tbl tbody tr:hover td { background: var(--color-paper-2); }
+  .tbl .r { text-align: right; }
+
+  /* Pestañas estándar */
+  .tabs { display: flex; gap: 1.5rem; border-bottom: 1px solid var(--color-rule); overflow-x: auto; }
+  .tab {
+    position: relative; padding: 0.75rem 0; font-size: 0.875rem; font-weight: 600;
+    color: var(--color-thermal); white-space: nowrap; transition: color 160ms;
+  }
+  .tab:hover { color: var(--color-ink); }
+  .tab[aria-selected="true"] { color: var(--color-ink); }
+  .tab[aria-selected="true"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--color-ink);
+  }
+
+  /* Riel del personal */
+  .rail-link {
+    display: flex; align-items: center; gap: 0.625rem; width: 100%;
+    padding: 0.5625rem 0.75rem; border-radius: 3px;
+    font-size: 0.875rem; font-weight: 600; color: #C9C9C3; text-align: left;
+    transition: background-color 160ms, color 160ms;
+  }
+  .rail-link:hover { background: #2A2A28; color: #fff; }
+  .rail-link[aria-current="page"] { background: var(--color-paper); color: var(--color-ink); }
+
+  /* ─────────── Firma: el ticket térmico ─────────── */
+  .ticket {
+    position: relative; background: var(--color-paper); color: var(--color-ink);
+    font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+    font-size: 0.8125rem; line-height: 1.45;
+    padding: 1.5rem 1.5rem 2rem;
+    --perf: radial-gradient(circle 6px at 50% 100%, #0000 97%, #000) 0 0 / 16px 100% repeat-x;
+    -webkit-mask: var(--perf); mask: var(--perf);
+  }
+  .ticket-top {
+    --perf2: radial-gradient(circle 6px at 50% 0, #0000 97%, #000) 0 0 / 16px 51% repeat-x,
+             radial-gradient(circle 6px at 50% 100%, #0000 97%, #000) 0 100% / 16px 51% repeat-x;
+    -webkit-mask: var(--perf2); mask: var(--perf2);
+    padding-top: 2rem;
+  }
+  .ticket-head { text-align: center; }
+  .ticket-title { font-size: 0.875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .ticket-meta { margin-top: 0.25rem; font-size: 0.75rem; color: var(--color-thermal); }
+  .ticket-cut { border: 0; border-top: 1px dashed #9B9B95; margin: 0.875rem 0; }
+  .leader { display: flex; align-items: baseline; gap: 0.5rem; padding: 0.1875rem 0; }
+  .leader > .dots { flex: 1; min-width: 1rem; border-bottom: 1px dotted #A9A9A2; transform: translateY(-0.25rem); }
+  .leader > :last-child { text-align: right; white-space: nowrap; }
+  .leader-total { font-size: 1.125rem; font-weight: 700; padding-top: 0.375rem; }
+  .stamp {
+    display: inline-block; padding: 0.375rem 0.75rem; border: 2px solid currentColor; border-radius: 3px;
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    transform: rotate(-2.5deg);
+  }
+}
+
+/* ───────────────────────── Movimiento ───────────────────────── */
+@keyframes ticketPrint {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(-12px); }
+  to { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideIn { from { transform: translateX(24px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.animate-print { animation: ticketPrint 700ms var(--ease-out-expo) both; }
+.animate-fade { animation: fadeIn 180ms ease-out both; }
+.animate-drawer { animation: slideIn 260ms var(--ease-out-expo) both; }
+.animate-rise { animation: rise 240ms var(--ease-out-expo) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-print, .animate-fade, .animate-drawer, .animate-rise { animation: none !important; }
+  .btn { transition: none; }
+}
+
+/* ───────────────────────── Impresión del comprobante ───────────────────────── */
+@media print {
+  body * { visibility: hidden !important; }
+  #receipt-printable, #receipt-printable * { visibility: visible !important; }
+  #receipt-printable {
+    position: absolute !important; left: 0 !important; top: 0 !important;
+    width: 80mm !important; -webkit-mask: none !important; mask: none !important; animation: none !important;
+  }
+  .no-print { display: none !important; }
+}
+
+@layer components {
+  .tbl-tight th, .tbl-tight td { padding-left: 0.75rem; padding-right: 0.75rem; }
+}

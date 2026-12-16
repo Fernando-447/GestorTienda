@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" fill="none">
+  <defs>
+    <linearGradient id="g14" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0F9FF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="190" rx="18" fill="url(#g14)"/>
+  <circle cx="204" cy="30" r="24" fill="#0284C7" opacity="0.08"/>
+  <circle cx="34" cy="158" r="18" fill="#0284C7" opacity="0.07"/>
+  <rect x="38" y="82" width="164" height="44" rx="8" fill="#18181B" stroke="#0284C7" stroke-width="3"/><g fill="#38BDF8"><rect x="52" y="96" width="12" height="12" rx="2"/><rect x="70" y="96" width="12" height="12" rx="2"/><rect x="88" y="96" width="12" height="12" rx="2"/><rect x="106" y="96" width="12" height="12" rx="2"/><rect x="124" y="96" width="12" height="12" rx="2"/><rect x="142" y="96" width="12" height="12" rx="2"/><rect x="160" y="96" width="12" height="12" rx="2"/><rect x="178" y="96" width="12" height="12" rx="2"/></g>
+  <text x="120" y="176" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#0284C7" letter-spacing="1.5">SWITCH 8P POE+</text>
+</svg>

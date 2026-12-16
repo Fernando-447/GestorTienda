@@ -1,0 +1,15 @@
+# Skills de Claude Code instaladas con `npx skills` (se reinstalan desde skills-lock.json)
+.claude/skills/
+
+# Dependencias
+node_modules/
+
+# Variables de entorno
+
+.env.local
+.env
+# Material escolar y archivos de herramientas (se conservan solo en local)
+DatosParaElBrief/
+.impeccable/
+PRODUCT.md
+skills-lock.json
